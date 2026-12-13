@@ -39,6 +39,8 @@ type PipelineResult = {
 
 type ActiveTab = 'analysis' | 'translation' | 'diff' | 'evaluation' | 'tests'
 
+const ALLOWED_EXTENSIONS = ['.pb', '.srw', '.sru', '.srf', '.srm']
+
 type BatchQueueItem = { filename: string; code: string }
 
 type BatchRow = {
@@ -739,7 +741,7 @@ export default function HomePage() {
   async function ingestPbFiles(fileList: File[]) {
     const picked = fileList.slice(0, 10)
     const allowed = picked.filter(
-      (f) => f.name.toLowerCase().endsWith('.pb') || f.name.toLowerCase().endsWith('.pbl'),
+      (f) => ALLOWED_EXTENSIONS.some((ext) => f.name.toLowerCase().endsWith(ext)),
     )
     if (allowed.length === 0) return
     if (allowed.length === 1) {
@@ -1073,10 +1075,10 @@ export default function HomePage() {
                 >Upload<input
                     type="file"
                     multiple
-                    accept=".pb,.pbl"
+                    accept={ALLOWED_EXTENSIONS.join(',')}
                     onChange={handlePbFilesChange}
                     disabled={isBlocked}
-                    aria-label="Upload .pb or .pbl files, up to 10 at once. One file loads into the editor; several queue for Run batch."
+                    aria-label="Upload PowerBuilder source files, up to 10 at once. One file loads into the editor; several queue for Run batch."
                     className="sr-only"
                   />
                 </label>
