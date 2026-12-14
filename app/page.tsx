@@ -1112,7 +1112,7 @@ export default function HomePage() {
               <p
                 className={`px-1 pb-2 text-center text-xs ${dropHover ? 'text-foreground' : 'text-muted-foreground'}`}
               >
-                {dropHover ? 'Drop .pb / .pbl files here' : 'Drag .pb or .pbl files here, or use Upload'}
+                {dropHover ? 'Drag PowerBuilder files here' : 'Drag PowerBuilder files here, or use Upload'}
               </p>
               <div className="overflow-hidden rounded-lg border border-border bg-card">
                 <div className="border-b border-border px-3 py-2">
